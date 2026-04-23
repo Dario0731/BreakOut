@@ -8,6 +8,7 @@ TagManager:
   - Horizontal Wall
   - Vertical Wall
   - Paddle
+  - LoseZone
   layers:
   - Default
   - TransparentFX

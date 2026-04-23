@@ -1,12 +1,13 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Ball : MonoBehaviour
 {
     [Header("Physics")]
     [SerializeField] Vector2 Velocity = new Vector2(1f, 3f);
-    [SerializeField] float _collisionFloatMargin = 0.45f;
+[SerializeField] float _collisionFloatMargin = 0.45f;
     [SerializeField] float maxBounceAngle = 75f;
 
 
@@ -65,21 +66,20 @@ public class Ball : MonoBehaviour
     Debug.Log($"Paddle hit | ballX: {ballCenterX} | paddleX: {paddleCenterX} | offset: {normalizedOffset} | newVelocity: {Velocity}");
 }
 
-    void OnBlockCollision(Collision2D elementBlock)
-    {
-        Vector2 collision = elementBlock.GetContact(0).point;
-        float xColPoint = collision.x - elementBlock.transform.position.x;
-        float yColPoint = collision.y - elementBlock.transform.position.y;
+void OnBlockCollision(Collision2D elementBlock)
+{
+    ContactPoint2D contact = elementBlock.GetContact(0);
+    Vector2 normal = contact.normal;
 
-        if (MathF.Abs(yColPoint) > _collisionFloatMargin)
-        {
-            OnHorizontalCollision();
-        }
-        else if (MathF.Abs(xColPoint) > _collisionFloatMargin)
-        {
-            OnVerticalCollision();
-        }
+    if (Mathf.Abs(normal.y) > Mathf.Abs(normal.x))
+    {
+        OnHorizontalCollision(); // rebote arriba/abajo => invierte Y
     }
+    else
+    {
+        OnVerticalCollision();   // rebote lados => invierte X
+    }
+}
 
 void OnCollisionEnter2D(Collision2D collision)
 {
